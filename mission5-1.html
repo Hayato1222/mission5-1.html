@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>APIの取得</title>
+</head>
+<body>
+  <h1>ポケモン表示</h1>
+  <div id="pokemon">ここにポケモンの名前が出る</div>
+
+  <script>
+    //PokeAPIのURLを指定（今回はピカチュウの情報）
+    const url = "https://pokeapi.co/api/v2/pokemon/pikachu";
+
+    //fetchでデータを取りに行く
+    fetch(url)
+      .then(response => response.json()) // JSONに変換
+      .then(data => {
+        //データの中から「名前」を取り出す
+        const name = data.name;
+
+        //HTMLの<div>に表示する
+        document.getElementById("pokemon").innerText = "ポケモンの名前: " + name;
+      })
+      .catch(error => {
+        console.error("エラーが起きました！", error);
+      });
+  </script>
+</body>
+</html>
